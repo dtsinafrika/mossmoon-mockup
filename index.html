@@ -774,5 +774,77 @@ window.moonReady=true;renderStay();
   document.getElementById('moonFull').textContent=full.toLocaleDateString('en-ZA',{day:'numeric',month:'short'});
 })();
 </script>
+<!-- note-widget -->
+<style>
+.nt-btn{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1px solid rgba(226,172,69,.55);background:var(--night);color:var(--mist);font:600 12px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.nt-btn:hover{border-color:var(--lamp)}
+.nt-btn i{width:8px;height:8px;border-radius:50%;background:var(--lamp);box-shadow:0 0 10px var(--lamp)}
+.nt-panel{position:fixed;right:18px;bottom:76px;z-index:91;width:min(360px,calc(100vw - 36px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:"Familjen Grotesk",sans-serif}
+.nt-panel[hidden]{display:none}
+.nt-panel h4{margin:0 0 4px;font:400 22px/1.1 Gloock,serif}
+.nt-panel .nt-about{margin:0 0 12px;font:500 11px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--moss)}
+.nt-panel textarea{width:100%;box-sizing:border-box;min-height:110px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:15px;color:inherit}
+.nt-panel textarea:focus{outline:2px solid var(--lamp);outline-offset:1px}
+.nt-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.nt-row button{flex:1;padding:11px 12px;border-radius:999px;border:1px solid var(--night);font:600 14px/1 "Familjen Grotesk",sans-serif;cursor:pointer}
+.nt-send{background:var(--lamp);color:var(--night);border-color:var(--lamp)!important}
+.nt-copy{background:transparent;color:var(--night)}
+.nt-hint{margin:10px 0 0;font-size:12px;color:var(--ink-soft)}
+.nt-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--ink-soft)}
+@media (max-width:640px){.nt-btn{right:12px;bottom:12px;padding:11px 15px}.nt-panel{right:12px;bottom:66px}}
+@media print{.nt-btn,.nt-panel{display:none}}
+</style>
+<button class="nt-btn" id="ntBtn" type="button" aria-expanded="false" aria-controls="ntPanel"><i></i>Leave a note</button>
+<div class="nt-panel" id="ntPanel" role="dialog" aria-labelledby="ntH" hidden>
+  <button class="nt-x" id="ntX" type="button" aria-label="Close">&times;</button>
+  <h4 id="ntH">Leave a note</h4>
+  <p class="nt-about" id="ntAbout"></p>
+  <textarea id="ntText" placeholder="What would you change, keep or add here?"></textarea>
+  <div class="nt-row">
+    <button class="nt-send" id="ntSend" type="button">Send by email</button>
+    <button class="nt-copy" id="ntCopy" type="button">Copy note</button>
+  </div>
+  <p class="nt-hint" id="ntHint">Opens your email app with the note ready to send.</p>
+</div>
+<script>
+(()=>{
+  const TO='dtsinafrika@gmail.com';
+  const isFaq=/faq\.html/.test(location.pathname);
+  const HOME=[['#top','Hero and booking bar'],['#msStrip','Moon on your stay'],['.intro','Intro and dusk photo'],['#cabins','Cabins'],['#gym','Gym'],['#tubs','Hot tubs at night'],['#explore','Explore'],['#eat','Eat'],['.sister','Aloha guest house'],['#contact','Contact'],['footer','Footer']];
+  const FAQ=[['.faq-hero','FAQ intro'],['#stay',null],['#tubs',null],['#booking',null],['#village',null],['.contact','FAQ contact'],['footer','Footer']];
+  const btn=document.getElementById('ntBtn'),panel=document.getElementById('ntPanel'),about=document.getElementById('ntAbout'),
+        text=document.getElementById('ntText'),hint=document.getElementById('ntHint');
+  let where='';
+  function section(){
+    let best=null;const line=innerHeight*.4;
+    for(const [sel,label] of (isFaq?FAQ:HOME)){
+      const el=document.querySelector(sel);if(!el||!el.offsetParent&&el.tagName!=='FOOTER')continue;
+      if(el.getBoundingClientRect().top<=line)best=[el,label];
+    }
+    if(!best)return isFaq?'FAQ intro':'Hero and booking bar';
+    let [el,label]=best;
+    if(!label){const h=el.querySelector('h2');label='FAQ: '+(h?h.firstChild.textContent.trim():'');
+      const open=[...el.querySelectorAll('details[open]')].find(x=>{const r=x.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
+      if(open)label+=' / "'+open.querySelector('.q').textContent.trim()+'"';}
+    if(label==='Cabins'){const n=document.getElementById('cName');if(n&&n.textContent.trim())label+=': '+n.textContent.trim();}
+    return label;
+  }
+  function body(){return 'Section: '+where+'\nPage: '+location.href.split('#')[0]+'\n\n'+(text.value.trim()||'(write your note here)')+'\n';}
+  function open(o){panel.hidden=!o;btn.setAttribute('aria-expanded',o);
+    if(o){where=section();about.textContent='About: '+where;hint.textContent='Opens your email app with the note ready to send.';text.focus();}}
+  btn.onclick=()=>open(panel.hidden);
+  document.getElementById('ntX').onclick=()=>open(false);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)});
+  document.getElementById('ntSend').onclick=()=>{
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent('Mock-up note: '+where)+'&body='+encodeURIComponent(body());
+    hint.textContent='No email app opened? Use "Copy note" and email it to '+TO+'.';
+  };
+  document.getElementById('ntCopy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(body());hint.textContent='Copied. Paste it into an email to '+TO+'.';}
+    catch(e){text.select();hint.textContent='Select the text and copy it, then email it to '+TO+'.';}
+  };
+})();
+</script>
+<!-- /note-widget -->
 </body>
 </html>
