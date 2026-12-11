@@ -208,6 +208,10 @@ nav.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .spot h3{font-size:22px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .spot h3 span{font:500 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--moss);white-space:nowrap}
 .spot p{font-size:15px;color:var(--ink-soft)}
+.spot.fav{grid-column:1/-1;margin-bottom:14px;padding:22px 24px;border:1px solid rgba(226,172,69,.7);border-radius:16px;background:rgba(226,172,69,.14)}
+.spot.fav .fav-tag{justify-self:start;padding:6px 11px;border-radius:999px;background:var(--night);color:var(--lamp);font:600 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.spot.fav h3{font-size:26px}
+.spot.fav p{color:var(--ink)}
 
 /* Sister + contact */
 .sister{background:var(--dusk);color:var(--night)}
@@ -366,7 +370,7 @@ footer nav{display:flex;gap:20px}
       </div>
       <div>
         <div class="body">
-          <p>Moss &amp; Moon sits at the foot of the Tsitsikamma mountains, surrounded by indigenous forest. Each cabin is built in a clean Scandinavian style with large windows and an open plan, so the light and the trees come inside.</p>
+          <p>Moss &amp; Moon Cabins sits at the foot of the Tsitsikamma mountains, surrounded by indigenous forest. Each cabin is built in a clean Scandinavian style with large windows and an open plan, so the light and the trees come inside.</p>
           <p>Wake up to fynbos and birdsong. Spend the day on the trails, in the gorge or on a bike. End it in your own hot tub under the trees.</p>
         </div>
         <div class="coords eyebrow"><span>33°58′ S · 23°53′ E</span><span>12 Assegai Street</span><span>Garden Route</span></div>
@@ -518,6 +522,7 @@ footer nav{display:flex;gap:20px}
       <p class="intro-p">Most of these are a short walk or drive from the cabins. Our favourites, in no order.</p>
     </div>
     <div class="spots">
+      <div class="spot fav"><span class="fav-tag">Our personal favourite</span><h3>Kasi Corner <span>Township · authentic</span></h3><p>A township-style restaurant, run by its owner. It's safe to visit and the food is the real thing. A must-visit!</p></div>
       <div class="spot"><h3>Tsitrus Café <span>Pizza · garden</span></h3><p>Wood-fired pizza under the orange trees, with a view of the mountain.</p></div>
       <div class="spot"><h3>Aria's Boutique Café <span>Deli · family</span></h3><p>South African plates, deli meats and cheese, cakes, and a play area for kids.</p></div>
       <div class="spot"><h3>Marilyn's 60's Diner <span>Burgers · retro</span></h3><p>Classic cars, neon and a jukebox. Breakfasts, burgers and milkshakes.</p></div>
@@ -570,19 +575,19 @@ footer nav{display:flex;gap:20px}
 const U='https://www.mossmoon-stormsriver.co.za/wp-content/uploads/2025/12/Photo-';
 const P=n=>U+n+'-768x512.jpg';
 const cabins=[
-  {id:'firefly',name:'The Firefly',short:'Queen + couch',creature:'Named for the small lights of the forest',sleeps:'Sleeps 4',
+  {id:'firefly',name:'The Firefly',short:'Queen + couch',creature:'Named after the small lights of the forest',sleeps:'Sleeps 4',
    say:'A bright, air-conditioned cabin for couples or a small family. Put the phone down, listen to the forest, and keep the evenings for the hot tub.',
    photos:[P(8),P(71),P(9),P(13)],
    spec:[['Beds','Queen bed + sleeper couch (opens to a double)'],['Climate','Air-conditioning'],['Kitchen','Fridge, gas hob, microwave, airfryer, coffee &amp; tea'],['Bathroom','En-suite with shower'],['Outside','Private patio, braai, wood-fired hot tub']]},
-  {id:'chameleon',name:'The Chameleon',short:'Queen + couch',creature:'Named for the slowest creature in the forest',sleeps:'Sleeps 4',
+  {id:'chameleon',name:'The Chameleon',short:'Queen + couch',creature:'Named after the slowest creature in the forest',sleeps:'Sleeps 4',
    say:'A calm base for exploring the Garden Route. Take the chameleon’s advice and slow right down.',
    photos:[P(46),P(55),P(56),P(49)],
    spec:[['Beds','Queen bed + sleeper couch (opens to a double)'],['Climate','Air-conditioning'],['Kitchen','Fridge, gas hob, microwave, airfryer, coffee &amp; tea'],['Bathroom','En-suite with shower'],['Outside','Private patio, braai, wood-fired hot tub']]},
-  {id:'loerie',name:'The Loerie',short:'Queen + couch',creature:'Named for the elusive forest loerie',sleeps:'Sleeps 4',
+  {id:'loerie',name:'The Loerie',short:'Queen + couch',creature:'Named after the elusive forest loerie',sleeps:'Sleeps 4',
    say:'Hide away from work and city noise. Feet up, mountain in view, fire under the tub.',
    photos:[P(73),P(69),P(60),P(62)],
    spec:[['Beds','Queen bed + sleeper couch (opens to a double)'],['Climate','Air-conditioning'],['Kitchen','Fridge, gas hob, microwave, airfryer, coffee &amp; tea'],['Bathroom','En-suite with shower'],['Outside','Private patio, braai, wood-fired hot tub']]},
-  {id:'fijnbosch',name:'Fijnbosch Cottage',short:'Double + twins',creature:'Named for the fine bush of the Cape',sleeps:'Sleeps 4',
+  {id:'fijnbosch',name:'Fijnbosch Cottage',short:'Double + twins',creature:'Named after the fine bush of the Cape',sleeps:'Sleeps 4',
    say:'A garden cottage with a balcony that faces the sunrise over the mountain. Good for friends or a family who want separate beds.',
    photos:[P(98),P(90),P(93),P(54)],
    spec:[['Beds','Double bed + two single beds'],['Climate','Large electric fan'],['Kitchen','Fridge, two-plate gas hob, microwave, airfryer, kettle'],['Bathroom','En-suite with shower'],['Outside','Balcony, braai, wood-fired hot tub']]},
